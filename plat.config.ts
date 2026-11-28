@@ -11,6 +11,9 @@ const app = defineApp({
     // without one is a 404, not the home page.
     spa: false,
   },
+  // Visitors, page views, Core Web Vitals and errors, measured in browsers: the platform adds its
+  // script to every page as it deploys, with no cookies.
+  analytics: true,
 });
 
 export default app;
