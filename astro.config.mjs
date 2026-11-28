@@ -38,6 +38,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Maps the platform keeps out of the served files and uses to read browser errors.
+    build: { sourcemap: "hidden" },
   },
   devToolbar: { enabled: false },
 });
