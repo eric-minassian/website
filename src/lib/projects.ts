@@ -130,6 +130,9 @@ try {
 export async function loadProjects(): Promise<Projects> {
   const res = await fetch(PROJECTS_URL, {
     headers: { accept: "application/json" },
+    // The platform lets the edge answer with a copy past its time while it fetches a fresh one,
+    // and browsers would do the same with theirs: always ask the edge, which answers at once.
+    cache: "no-cache",
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`the project directory answered ${res.status}`);
