@@ -1,3 +1,4 @@
+import { deploymentState } from "@ericminassian/platform/e2e";
 import { defineConfig, devices } from "@playwright/test";
 
 // The deployed site, as the platform serves it (`pnpm test:e2e`). CI runs this against each PR's
@@ -14,6 +15,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
+    // In CI, the platform's pin for the deployment under test (a cookie on its host), so the
+    // tests run on the new build before the public route reaches every edge.
+    storageState: deploymentState(),
     baseURL,
     trace: "retain-on-failure",
   },
