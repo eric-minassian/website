@@ -22,8 +22,8 @@ importers:
         specifier: ^3.7.6
         version: 3.7.6
       '@ericminassian/plat':
-        specifier: ^0.8.0
-        version: 0.8.0(effect@4.1.6)
+        specifier: ^0.12.1
+        version: 0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))
       '@ericminassian/platform':
         specifier: ^0.8.0
         version: 0.8.0(effect@4.1.6)
@@ -437,6 +437,19 @@ packages:
     resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
 
+  '@effect/platform-node-shared@4.2.0':
+    resolution: {integrity: sha512-jDUwIMXXv+K0cGVg/3P/rFeDNbmPZw1gMwLBXIl8YWo4tExNtE2BI6fSpiFG2ivF8vQ80ee9IZZ0D2YMoTXIEg==}
+    engines: {node: '>=22.19.0'}
+    peerDependencies:
+      effect: ^4.2.0
+
+  '@effect/platform-node@4.2.0':
+    resolution: {integrity: sha512-WkG7WrPHMqwt4qEZJ7areQD3jrCqErPsfcwpi/qqgC2aw5ylkIf5iabNxKxzVyyqkkrM6Dmp5BKwZZ+9SXQKHw==}
+    engines: {node: '>=22.19.0'}
+    peerDependencies:
+      effect: ^4.2.0
+      redis: '>=5.1.0 <7.0.0'
+
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
 
@@ -485,15 +498,23 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@ericminassian/plat@0.8.0':
-    resolution: {integrity: sha512-MzxQk0cfMwLdwOV1LV8xbOV/CJe/i4jgnBNUN/AYHY7q+DqfjnuPyAQZd7TcdbpM76Z8hDS1Ofp0nEpkxO+qmg==}
+  '@ericminassian/plat@0.12.1':
+    resolution: {integrity: sha512-GxqvP1B/06gI2yYCOrUjNdz7pR1qzaXunv2oSu/ZqSJNort/KnX5G5fStjKD60C8e+A2gq7DyYKZF1PQO+zsfQ==}
     hasBin: true
+
+  '@ericminassian/platform-core@0.12.1':
+    resolution: {integrity: sha512-uwcYlpqCisfbSpAXGE0qgvQdCQto8tzULXqKqV9paXNePAKtFjZ2o8ie9YQ/myUvrNio/r9UXpWkRYCG8z79bA==}
 
   '@ericminassian/platform-core@0.8.0':
     resolution: {integrity: sha512-ihhdPuuEhBGS+mJQhbGdI7ThO0wQIbYdb2Ed4rYl61wyzoOuIfKKdILfXYs7/49mTDXbJYSsO4hSI08D/WsGvQ==}
 
-  '@ericminassian/platform-engine@0.8.0':
-    resolution: {integrity: sha512-ybhM22K112rRq+GqPhmyAMfqknZ/6+V6M+viJZxIeyH1xzXZw2jUVOLZK3AQboyQz4OuNaWfI9wAK3DAbJj/uQ==}
+  '@ericminassian/platform-engine@0.12.1':
+    resolution: {integrity: sha512-0psEmo2TYDpPDQL6vxFRhoER9p6jCV5zZNc2tDfA6mqN38ciLbXhihYw6XEJBTHTwU8zQEqNhqg0q1DrlXHuMw==}
+
+  '@ericminassian/platform@0.12.1':
+    resolution: {integrity: sha512-233RXw3GJ7A2DVCrY3y/2vveKuGL61zxGkOK1xt3r/fVXWG2jo2WdKDGghubamWqVJB5kcgFKfhsQEl+1QBTRg==}
+    peerDependencies:
+      effect: ~4.2.0
 
   '@ericminassian/platform@0.8.0':
     resolution: {integrity: sha512-Hg+FQQKbniT9Y+58+25EycoS1fnISqLvHYs6tQP5ifqBkIZHKsLwP6AFfVFm9qIcdC1KFktqEAUd93NkTtLmvQ==}
@@ -1312,6 +1333,42 @@ packages:
       yauzl:
         optional: true
 
+  '@redis/bloom@6.4.0':
+    resolution: {integrity: sha512-haBv1OKeJoKxoAxwKEHPDKdoZaLIuWAKNr4VFRF2C3Rjjn7Ese5fijEW6295rMBIyddZfuIOcvH1aZ/yKzy8vQ==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
+      '@redis/client': ^6.4.0
+
+  '@redis/client@6.4.0':
+    resolution: {integrity: sha512-XEFSX0W1BUVFwtWC41vk5P/U5CqvacBWypFbmYHdF1gJeIYWWmEzsM2R5mPb+65SdODFQk7xuuMPFP6s1t9nhw==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
+      '@node-rs/xxhash': ^1.1.0
+      '@opentelemetry/api': '>=1 <2'
+    peerDependenciesMeta:
+      '@node-rs/xxhash':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+
+  '@redis/json@6.4.0':
+    resolution: {integrity: sha512-Dtxn3c2u5H5r3MA6kMrFI6iSOo4BIwibwkep94BMBD5ba1Eik1UYIwInX9lZ10RdUT4+BD7ZS9lAoORBvXUEYg==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
+      '@redis/client': ^6.4.0
+
+  '@redis/search@6.4.0':
+    resolution: {integrity: sha512-B4L2OD5BMwbOYewQ9KGJfukLUkRQz1gc91TEOxz76KLeJsLbHB0XXa7sKMNoB3JURPWvhuY0PE04fHQVYZPZKg==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
+      '@redis/client': ^6.4.0
+
+  '@redis/time-series@6.4.0':
+    resolution: {integrity: sha512-5QpeIlX/r0h0//JfJ8h4/Il9i0SGHhnOkdcocOhFDp0pb8VgVCEkxeCkUx8IR3g3rlq+uiPIf4NCueveHS9Vbw==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
+      '@redis/client': ^6.4.0
+
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -1738,6 +1795,9 @@ packages:
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
+  '@types/ws@8.18.2':
+    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
+
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
 
@@ -2044,6 +2104,9 @@ packages:
 
   effect@4.1.6:
     resolution: {integrity: sha512-P3CxMsdcSCle/7/FnPILd9GJkNqGtduKam2LX9Xsb8LoOjmeQ9Kmsuh16JwtIthaxLyiTCOzUUt+PZsXIohl+A==}
+
+  effect@4.2.0:
+    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
 
   emmet@2.4.11:
     resolution: {integrity: sha512-23QPJB3moh/U9sT4rQzGgeyyGIrcM+GH5uVYg2C6wZIxAIJq7Ng3QLT79tl8FUwDXhyq9SusfknOrofAKqvgyQ==}
@@ -2571,6 +2634,10 @@ packages:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
 
+  redis@6.4.0:
+    resolution: {integrity: sha512-8Xk9zRovBNDzIO3xRi036QFgijIZKeIPjQJ5VhgxV8nxkxDP5GlE5se71G1I4TnUTojbCtmfKzXpioxlDhHJvg==}
+    engines: {node: '>= 20.0.0'}
+
   regex-recursion@6.0.2:
     resolution: {integrity: sha512-0YCaSCq2VRIebiaUviZNs0cBz1kg5kVS2UKUfNIx8YVs1cN3AV7NTctO5FOKBA+UT2BPJIWZauYHPqJODG50cg==}
 
@@ -2789,6 +2856,10 @@ packages:
 
   undici@8.13.1:
     resolution: {integrity: sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg==}
+    engines: {node: '>=22.19.0'}
+
+  undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
   unified@11.0.5:
@@ -3055,6 +3126,18 @@ packages:
 
   ws@8.23.0:
     resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3721,6 +3804,25 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.0
 
+  '@effect/platform-node-shared@4.2.0(effect@4.2.0)':
+    dependencies:
+      '@types/ws': 8.18.2
+      effect: 4.2.0
+      ws: 8.23.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  '@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.10.0))':
+    dependencies:
+      '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
+      effect: 4.2.0
+      redis: 6.4.0(@opentelemetry/api@1.10.0)
+      undici: 8.14.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
   '@emmetio/abbreviation@2.3.3':
     dependencies:
       '@emmetio/scanner': 1.0.4
@@ -3789,7 +3891,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@ericminassian/plat@0.8.0(effect@4.1.6)':
+  '@ericminassian/plat@0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))':
     dependencies:
       '@aws-sdk/client-cloudwatch-logs': 3.1178.0
       '@aws-sdk/client-cognito-identity-provider': 3.1178.0
@@ -3798,23 +3900,31 @@ snapshots:
       '@aws-sdk/client-s3': 3.1178.0
       '@aws-sdk/client-sqs': 3.1178.0
       '@aws-sdk/client-ssm': 3.1178.0
-      '@ericminassian/platform': 0.8.0(effect@4.1.6)
-      '@ericminassian/platform-core': 0.8.0
-      '@ericminassian/platform-engine': 0.8.0
+      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@ericminassian/platform': 0.12.1(effect@4.2.0)
+      '@ericminassian/platform-core': 0.12.1
+      '@ericminassian/platform-engine': 0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))
       commander: 15.1.0
       cron-parser: 5.10.7
+      effect: 4.2.0
       esbuild: 0.28.2
       fflate: 0.8.3
       picocolors: 1.1.1
       tsx: 4.23.15
     transitivePeerDependencies:
-      - effect
+      - bufferutil
+      - redis
+      - utf-8-validate
+
+  '@ericminassian/platform-core@0.12.1':
+    dependencies:
+      effect: 4.2.0
 
   '@ericminassian/platform-core@0.8.0':
     dependencies:
       effect: 4.1.6
 
-  '@ericminassian/platform-engine@0.8.0':
+  '@ericminassian/platform-engine@0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))':
     dependencies:
       '@aws-sdk/client-appsync': 3.1178.0
       '@aws-sdk/client-cloudfront-keyvaluestore': 3.1178.0
@@ -3834,10 +3944,38 @@ snapshots:
       '@aws-sdk/client-sts': 3.1178.0
       '@aws-sdk/s3-request-presigner': 3.1178.0
       '@aws-sdk/signature-v4a': 3.1138.0
-      '@ericminassian/platform-core': 0.8.0
+      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@ericminassian/platform-core': 0.12.1
       '@jridgewell/trace-mapping': 0.3.31
+      '@smithy/core': 3.41.1
       '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.20.0
+      effect: 4.2.0
       fflate: 0.8.3
+      jose: 6.2.18
+    transitivePeerDependencies:
+      - bufferutil
+      - redis
+      - utf-8-validate
+
+  '@ericminassian/platform@0.12.1(effect@4.2.0)':
+    dependencies:
+      '@aws-sdk/client-cognito-identity-provider': 3.1178.0
+      '@aws-sdk/client-dynamodb': 3.1178.0
+      '@aws-sdk/client-eventbridge': 3.1178.0
+      '@aws-sdk/client-lambda': 3.1178.0
+      '@aws-sdk/client-s3': 3.1178.0
+      '@aws-sdk/client-scheduler': 3.1178.0
+      '@aws-sdk/client-sesv2': 3.1178.0
+      '@aws-sdk/client-sqs': 3.1178.0
+      '@aws-sdk/client-ssm': 3.1178.0
+      '@aws-sdk/credential-provider-node': 3.972.99
+      '@aws-sdk/lib-dynamodb': 3.1178.0(@aws-sdk/client-dynamodb@3.1178.0)
+      '@aws-sdk/s3-request-presigner': 3.1178.0
+      '@ericminassian/platform-core': 0.12.1
+      '@smithy/hash-node': 4.5.2
+      '@smithy/signature-v4': 5.7.5
+      effect: 4.2.0
       jose: 6.2.18
 
   '@ericminassian/platform@0.8.0(effect@4.1.6)':
@@ -4334,6 +4472,26 @@ snapshots:
       modern-tar: 0.8.6
       yargs: 18.2.0
 
+  '@redis/bloom@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+    dependencies:
+      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+
+  '@redis/client@6.4.0(@opentelemetry/api@1.10.0)':
+    optionalDependencies:
+      '@opentelemetry/api': 1.10.0
+
+  '@redis/json@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+    dependencies:
+      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+
+  '@redis/search@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+    dependencies:
+      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+
+  '@redis/time-series@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+    dependencies:
+      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
 
@@ -4667,6 +4825,10 @@ snapshots:
       '@types/node': 26.6.11
 
   '@types/unist@3.0.3': {}
+
+  '@types/ws@8.18.2':
+    dependencies:
+      '@types/node': 26.6.11
 
   '@ungap/structured-clone@1.4.0': {}
 
@@ -5030,6 +5192,8 @@ snapshots:
   dset@3.1.4: {}
 
   effect@4.1.6: {}
+
+  effect@4.2.0: {}
 
   emmet@2.4.11:
     dependencies:
@@ -5584,6 +5748,17 @@ snapshots:
 
   readdirp@5.1.1: {}
 
+  redis@6.4.0(@opentelemetry/api@1.10.0):
+    dependencies:
+      '@redis/bloom': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
+      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/json': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
+      '@redis/search': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
+      '@redis/time-series': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
+    transitivePeerDependencies:
+      - '@node-rs/xxhash'
+      - '@opentelemetry/api'
+
   regex-recursion@6.0.2:
     dependencies:
       regex-utilities: 2.3.0
@@ -5853,6 +6028,8 @@ snapshots:
 
   undici@8.13.1: {}
 
+  undici@8.14.1: {}
+
   unified@11.0.5:
     dependencies:
       '@types/unist': 3.0.3
@@ -6055,6 +6232,8 @@ snapshots:
       strip-ansi: 7.2.0
 
   ws@8.23.0: {}
+
+  ws@8.23.1: {}
 
   wsl-utils@1.0.1:
     dependencies:
