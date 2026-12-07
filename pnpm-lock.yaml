@@ -25,8 +25,8 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0(effect@4.1.6)
       '@ericminassian/platform':
-        specifier: ^0.8.0
-        version: 0.8.0(effect@4.1.6)
+        specifier: ^0.12.1
+        version: 0.12.1(effect@4.2.0)
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
@@ -489,11 +489,19 @@ packages:
     resolution: {integrity: sha512-MzxQk0cfMwLdwOV1LV8xbOV/CJe/i4jgnBNUN/AYHY7q+DqfjnuPyAQZd7TcdbpM76Z8hDS1Ofp0nEpkxO+qmg==}
     hasBin: true
 
+  '@ericminassian/platform-core@0.12.1':
+    resolution: {integrity: sha512-uwcYlpqCisfbSpAXGE0qgvQdCQto8tzULXqKqV9paXNePAKtFjZ2o8ie9YQ/myUvrNio/r9UXpWkRYCG8z79bA==}
+
   '@ericminassian/platform-core@0.8.0':
     resolution: {integrity: sha512-ihhdPuuEhBGS+mJQhbGdI7ThO0wQIbYdb2Ed4rYl61wyzoOuIfKKdILfXYs7/49mTDXbJYSsO4hSI08D/WsGvQ==}
 
   '@ericminassian/platform-engine@0.8.0':
     resolution: {integrity: sha512-ybhM22K112rRq+GqPhmyAMfqknZ/6+V6M+viJZxIeyH1xzXZw2jUVOLZK3AQboyQz4OuNaWfI9wAK3DAbJj/uQ==}
+
+  '@ericminassian/platform@0.12.1':
+    resolution: {integrity: sha512-233RXw3GJ7A2DVCrY3y/2vveKuGL61zxGkOK1xt3r/fVXWG2jo2WdKDGghubamWqVJB5kcgFKfhsQEl+1QBTRg==}
+    peerDependencies:
+      effect: ~4.2.0
 
   '@ericminassian/platform@0.8.0':
     resolution: {integrity: sha512-Hg+FQQKbniT9Y+58+25EycoS1fnISqLvHYs6tQP5ifqBkIZHKsLwP6AFfVFm9qIcdC1KFktqEAUd93NkTtLmvQ==}
@@ -2044,6 +2052,9 @@ packages:
 
   effect@4.1.6:
     resolution: {integrity: sha512-P3CxMsdcSCle/7/FnPILd9GJkNqGtduKam2LX9Xsb8LoOjmeQ9Kmsuh16JwtIthaxLyiTCOzUUt+PZsXIohl+A==}
+
+  effect@4.2.0:
+    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
 
   emmet@2.4.11:
     resolution: {integrity: sha512-23QPJB3moh/U9sT4rQzGgeyyGIrcM+GH5uVYg2C6wZIxAIJq7Ng3QLT79tl8FUwDXhyq9SusfknOrofAKqvgyQ==}
@@ -3810,6 +3821,10 @@ snapshots:
     transitivePeerDependencies:
       - effect
 
+  '@ericminassian/platform-core@0.12.1':
+    dependencies:
+      effect: 4.2.0
+
   '@ericminassian/platform-core@0.8.0':
     dependencies:
       effect: 4.1.6
@@ -3838,6 +3853,26 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       '@smithy/node-http-handler': 4.14.2
       fflate: 0.8.3
+      jose: 6.2.18
+
+  '@ericminassian/platform@0.12.1(effect@4.2.0)':
+    dependencies:
+      '@aws-sdk/client-cognito-identity-provider': 3.1178.0
+      '@aws-sdk/client-dynamodb': 3.1178.0
+      '@aws-sdk/client-eventbridge': 3.1178.0
+      '@aws-sdk/client-lambda': 3.1178.0
+      '@aws-sdk/client-s3': 3.1178.0
+      '@aws-sdk/client-scheduler': 3.1178.0
+      '@aws-sdk/client-sesv2': 3.1178.0
+      '@aws-sdk/client-sqs': 3.1178.0
+      '@aws-sdk/client-ssm': 3.1178.0
+      '@aws-sdk/credential-provider-node': 3.972.99
+      '@aws-sdk/lib-dynamodb': 3.1178.0(@aws-sdk/client-dynamodb@3.1178.0)
+      '@aws-sdk/s3-request-presigner': 3.1178.0
+      '@ericminassian/platform-core': 0.12.1
+      '@smithy/hash-node': 4.5.2
+      '@smithy/signature-v4': 5.7.5
+      effect: 4.2.0
       jose: 6.2.18
 
   '@ericminassian/platform@0.8.0(effect@4.1.6)':
@@ -5030,6 +5065,8 @@ snapshots:
   dset@3.1.4: {}
 
   effect@4.1.6: {}
+
+  effect@4.2.0: {}
 
   emmet@2.4.11:
     dependencies:
