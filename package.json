@@ -24,7 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/compiler-rs": "^0.5.3",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@ericminassian/plat": "^0.8.0",
     "@ericminassian/platform": "^0.8.0",
     "@playwright/test": "^1.65.1",
