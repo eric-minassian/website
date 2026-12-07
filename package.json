@@ -33,7 +33,7 @@
     "astro": "^7.4.13",
     "lighthouse": "^13.6.0",
     "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
