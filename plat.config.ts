@@ -12,8 +12,9 @@ const app = defineApp({
     spa: false,
   },
   // Visitors, page views, Core Web Vitals and errors, measured in browsers: the platform adds its
-  // script to every page as it deploys, with no cookies.
-  analytics: true,
+  // script to every page as it deploys, with no cookies. Every session is also recorded for replay
+  // in the console, up to the platform's daily cap; browsers sending Global Privacy Control aren't.
+  analytics: { replay: true },
 });
 
 export default app;
