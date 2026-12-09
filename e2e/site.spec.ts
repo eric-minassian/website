@@ -40,6 +40,40 @@ test("the projects page lists the apps from the directory", async ({ page }) => 
   }
 });
 
+test("a page crosses into the next even when its stylesheet comes late", async ({ page }) => {
+  // An opt-in missed as the page began skips the crossing with an error no script can catch, which
+  // reaches the page only as an unhandled rejection.
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  // Each page, as it's revealed, notes whether it was crossed into and how the crossing ended.
+  await page.addInitScript(() => {
+    addEventListener("pagereveal", (e) => {
+      if (!e.viewTransition) return;
+      const root = document.documentElement;
+      root.dataset["crossing"] = "started";
+      e.viewTransition.finished.then(
+        () => {
+          root.dataset["crossing"] = "finished";
+        },
+        () => {
+          root.dataset["crossing"] = "failed";
+        },
+      );
+    });
+  });
+  // Every stylesheet comes well after the page's <body> has begun, even on a slow runner.
+  await page.route("**/_astro/*.css", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Projects" }).click();
+  await expect(page).toHaveTitle("Projects – Eric Minassian");
+  await expect(page.locator("html")).toHaveAttribute("data-crossing", "finished");
+  expect(errors).toEqual([]);
+});
+
 for (const path of ["/projects", "/projects/"]) {
   test(`${path} serves the projects page`, async ({ request }) => {
     const response = await request.get(path);

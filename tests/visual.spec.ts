@@ -111,6 +111,27 @@ test.describe("theme toggle", () => {
     await page.reload();
     expect(await isDark(page)).toBe(false);
   });
+
+  test("a flip cut short by the next still swaps, and raises no error", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await serveProjects(page);
+    await page.goto("/");
+
+    // Twice before the first sweep can begin: the second skips the first's, which rejects at once.
+    const sweeping = await page.evaluate(() => {
+      const toggle = document.querySelector<HTMLElement>("[data-theme-toggle]");
+      toggle?.click();
+      toggle?.click();
+      return document.activeViewTransition !== null;
+    });
+    expect(sweeping, "the second flip sweeps").toBe(true);
+    await expect.poll(() => page.evaluate(() => document.activeViewTransition === null)).toBe(true);
+    expect(errors).toEqual([]);
+    expect(await isDark(page)).toBe(false);
+    expect(await storedTheme(page)).toBeNull();
+  });
 });
 
 test.describe("home page", () => {
