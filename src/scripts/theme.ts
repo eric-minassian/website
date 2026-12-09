@@ -71,8 +71,10 @@ const flipTheme = (): void => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) {
     swap();
   } else {
-    // Typed, so the page's own crossing between pages (globals.css) doesn't style it.
-    document.startViewTransition({ update: swap, types: ["theme"] });
+    // Typed, so the page's own crossing between pages (globals.css) doesn't style it. A flip cut
+    // short before its sweep begins (by the next flip, or by leaving the page) still swaps; only
+    // its sweep is skipped, which `ready` reports by rejecting.
+    document.startViewTransition({ update: swap, types: ["theme"] }).ready.catch(() => {});
   }
 };
 

@@ -117,6 +117,23 @@ const jsonLd = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline set:html={getThemeScript()}></script>
     <script is:inline set:html={getKeptScript()}></script>
+    <!--
+      Pages cross into each other (globals.css), each opting in here rather than in the bundled
+      stylesheet: Chrome reads a page's opt-in as its <body> begins and not again before revealing
+      it, so one the stylesheet brought a moment later would skip the crossing.
+    -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+        types: page;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
     <!-- Without JavaScript there's no theme to flip and no data to wait for. -->
     <noscript>
       <style>

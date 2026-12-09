@@ -585,17 +585,6 @@
   }
 }
 
-@view-transition {
-  navigation: auto;
-  types: page;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-}
-
 @keyframes page-out {
   to {
     opacity: 0;
