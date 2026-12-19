@@ -119,8 +119,8 @@ const jsonLd = {
     <script is:inline set:html={getKeptScript()}></script>
     <!--
       Pages cross into each other (globals.css), each opting in here rather than in the bundled
-      stylesheet: Chrome reads a page's opt-in as its <body> begins and not again before revealing
-      it, so one the stylesheet brought a moment later would skip the crossing.
+      stylesheet: Chrome reads a page's opt-in as its body begins and not again before revealing it,
+      so one the stylesheet brought a moment later would skip the crossing.
     -->
     <style is:inline>
       @view-transition {
