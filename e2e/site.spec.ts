@@ -74,6 +74,23 @@ test("a page crosses into the next even when its stylesheet comes late", async (
   expect(errors).toEqual([]);
 });
 
+for (const path of ["/", "/projects"]) {
+  test(`${path} runs the platform's analytics agent`, async ({ page }) => {
+    // The deploy adds the agent's tag to every page; a tag the browser never runs (one that landed
+    // in a comment, as it did after #329) loses every visit to the page without an error anywhere.
+    // Once it runs, the agent replaces `window.__platform`, a queue before then, with its handle.
+    await page.goto(path);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const handle: unknown = Reflect.get(window, "__platform");
+          return handle !== undefined && !Array.isArray(handle);
+        }),
+      )
+      .toBe(true);
+  });
+}
+
 for (const path of ["/projects", "/projects/"]) {
   test(`${path} serves the projects page`, async ({ request }) => {
     const response = await request.get(path);
