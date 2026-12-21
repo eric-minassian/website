@@ -25,7 +25,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/compiler-rs": "^0.6.0",
     "@astrojs/sitemap": "^3.7.7",
-    "@ericminassian/plat": "^0.12.1",
+    "@ericminassian/plat": "^0.14.1",
     "@ericminassian/platform": "^0.12.1",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
