@@ -27,7 +27,7 @@
     "@astrojs/sitemap": "^3.7.7",
     "@ericminassian/plat": "^0.12.1",
     "@ericminassian/platform": "^0.12.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "astro": "^7.4.14",
