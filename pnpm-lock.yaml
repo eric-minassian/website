@@ -23,13 +23,13 @@ importers:
         version: 3.7.7
       '@ericminassian/plat':
         specifier: ^0.12.1
-        version: 0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))
+        version: 0.12.1(redis@6.4.0)
       '@ericminassian/platform':
         specifier: ^0.12.1
         version: 0.12.1(effect@4.2.1)
       '@playwright/test':
-        specifier: ^1.65.2
-        version: 1.65.2
+        specifier: ^1.66.1
+        version: 1.66.1
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -954,10 +954,6 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
 
-  '@opentelemetry/api@1.10.0':
-    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
-    engines: {node: '>=8.0.0'}
-
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
 
@@ -1241,8 +1237,8 @@ packages:
   '@paulirish/trace_engine@0.0.70':
     resolution: {integrity: sha512-SRU889JvATSt1Xd2VYFhOVUPtcsHh/0zy09MQaCJX5eHta46/vGH4uPnnlivI3dvKXOS9xy8ZRlOaXdXt8qlAA==}
 
-  '@playwright/test@1.65.2':
-    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2305,13 +2301,13 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.2:
-    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3572,11 +3568,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))':
+  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0)':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
       effect: 4.2.1
-      redis: 6.4.0(@opentelemetry/api@1.10.0)
+      redis: 6.4.0
       undici: 8.14.1
     transitivePeerDependencies:
       - bufferutil
@@ -3650,7 +3646,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@ericminassian/plat@0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))':
+  '@ericminassian/plat@0.12.1(redis@6.4.0)':
     dependencies:
       '@aws-sdk/client-cloudwatch-logs': 3.1178.0
       '@aws-sdk/client-cognito-identity-provider': 3.1178.0
@@ -3659,10 +3655,10 @@ snapshots:
       '@aws-sdk/client-s3': 3.1178.0
       '@aws-sdk/client-sqs': 3.1178.0
       '@aws-sdk/client-ssm': 3.1178.0
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@ericminassian/platform': 0.12.1(effect@4.2.1)
       '@ericminassian/platform-core': 0.12.1
-      '@ericminassian/platform-engine': 0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@ericminassian/platform-engine': 0.12.1(redis@6.4.0)
       commander: 15.1.0
       cron-parser: 5.10.7
       effect: 4.2.1
@@ -3679,7 +3675,7 @@ snapshots:
     dependencies:
       effect: 4.2.1
 
-  '@ericminassian/platform-engine@0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))':
+  '@ericminassian/platform-engine@0.12.1(redis@6.4.0)':
     dependencies:
       '@aws-sdk/client-appsync': 3.1178.0
       '@aws-sdk/client-cloudfront-keyvaluestore': 3.1178.0
@@ -3699,7 +3695,7 @@ snapshots:
       '@aws-sdk/client-sts': 3.1178.0
       '@aws-sdk/s3-request-presigner': 3.1178.0
       '@aws-sdk/signature-v4a': 3.1138.0
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@ericminassian/platform-core': 0.12.1
       '@jridgewell/trace-mapping': 0.3.31
       '@smithy/core': 3.41.1
@@ -3974,9 +3970,6 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@opentelemetry/api@1.10.0':
-    optional: true
-
   '@oslojs/encoding@1.1.0': {}
 
   '@oxc-project/types@0.160.0': {}
@@ -4117,34 +4110,32 @@ snapshots:
     dependencies:
       third-party-web: 0.30.0
 
-  '@playwright/test@1.65.2':
+  '@playwright/test@1.66.1':
     dependencies:
-      playwright: 1.65.2
+      playwright: 1.66.1
 
   '@puppeteer/browsers@3.3.1':
     dependencies:
       modern-tar: 0.8.6
       yargs: 18.2.0
 
-  '@redis/bloom@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/bloom@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
-  '@redis/client@6.4.0(@opentelemetry/api@1.10.0)':
-    optionalDependencies:
-      '@opentelemetry/api': 1.10.0
+  '@redis/client@6.4.0': {}
 
-  '@redis/json@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/json@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
-  '@redis/search@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/search@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
-  '@redis/time-series@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/time-series@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
@@ -5170,11 +5161,11 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.1: {}
 
-  playwright@1.65.2:
+  playwright@1.66.1:
     dependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.1
 
   postcss@8.5.33:
     dependencies:
@@ -5208,13 +5199,13 @@ snapshots:
 
   readdirp@5.1.1: {}
 
-  redis@6.4.0(@opentelemetry/api@1.10.0):
+  redis@6.4.0:
     dependencies:
-      '@redis/bloom': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-      '@redis/json': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/search': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/time-series': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
+      '@redis/bloom': 6.4.0(@redis/client@6.4.0)
+      '@redis/client': 6.4.0
+      '@redis/json': 6.4.0(@redis/client@6.4.0)
+      '@redis/search': 6.4.0(@redis/client@6.4.0)
+      '@redis/time-series': 6.4.0(@redis/client@6.4.0)
     transitivePeerDependencies:
       - '@node-rs/xxhash'
       - '@opentelemetry/api'
