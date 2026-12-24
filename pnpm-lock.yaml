@@ -19,11 +19,11 @@ importers:
         specifier: ^0.6.0
         version: 0.6.0
       '@astrojs/sitemap':
-        specifier: ^3.7.7
-        version: 3.7.7
+        specifier: ^3.7.8
+        version: 3.7.8
       '@ericminassian/plat':
         specifier: ^0.12.1
-        version: 0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))
+        version: 0.12.1(redis@6.4.0)
       '@ericminassian/platform':
         specifier: ^0.12.1
         version: 0.12.1(effect@4.2.1)
@@ -240,8 +240,8 @@ packages:
   '@astrojs/runtime@0.1.3':
     resolution: {integrity: sha512-fbWItJuF8vFFFqTe3Dko7NoEFVm9ixl3w69/Dgp0yZ8TMIsW487/H/RLXEtcD4EEt9C0oNYPRnQoxDHYSpZu0g==}
 
-  '@astrojs/sitemap@3.7.7':
-    resolution: {integrity: sha512-77P0VjOBTMG1wi0IfpauhoC6R05EBgPtST6V/5SBeml+UrZyn1Lip49exxIvmKSGtA+YNkmipjsezdb46fdpfQ==}
+  '@astrojs/sitemap@3.7.8':
+    resolution: {integrity: sha512-lr8eMIai3zuuLKhDMFsiCyw7TzE4yZnoVD75Y8rXRCADeRepu+vVYFHCjFWLy0W2CYHoGALjgHHANCme/9QU0A==}
 
   '@astrojs/telemetry@3.4.2':
     resolution: {integrity: sha512-2JOMRUxJrBSfiVDfeKLv1wBmvSIx1Y6u2YEO8awZ9qSq3u/rNAiUyFdOYi8dHv91kHrmYEQX7pRDw0J4xyj3UA==}
@@ -953,10 +953,6 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
-
-  '@opentelemetry/api@1.10.0':
-    resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
-    engines: {node: '>=8.0.0'}
 
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
@@ -3075,7 +3071,7 @@ snapshots:
       '@oslojs/encoding': 1.1.0
       clsx: 2.1.1
 
-  '@astrojs/sitemap@3.7.7':
+  '@astrojs/sitemap@3.7.8':
     dependencies:
       sitemap: 10.0.0
       zod: 4.6.7
@@ -3572,11 +3568,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))':
+  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0)':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
       effect: 4.2.1
-      redis: 6.4.0(@opentelemetry/api@1.10.0)
+      redis: 6.4.0
       undici: 8.14.1
     transitivePeerDependencies:
       - bufferutil
@@ -3650,7 +3646,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@ericminassian/plat@0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))':
+  '@ericminassian/plat@0.12.1(redis@6.4.0)':
     dependencies:
       '@aws-sdk/client-cloudwatch-logs': 3.1178.0
       '@aws-sdk/client-cognito-identity-provider': 3.1178.0
@@ -3659,10 +3655,10 @@ snapshots:
       '@aws-sdk/client-s3': 3.1178.0
       '@aws-sdk/client-sqs': 3.1178.0
       '@aws-sdk/client-ssm': 3.1178.0
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@ericminassian/platform': 0.12.1(effect@4.2.1)
       '@ericminassian/platform-core': 0.12.1
-      '@ericminassian/platform-engine': 0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@ericminassian/platform-engine': 0.12.1(redis@6.4.0)
       commander: 15.1.0
       cron-parser: 5.10.7
       effect: 4.2.1
@@ -3679,7 +3675,7 @@ snapshots:
     dependencies:
       effect: 4.2.1
 
-  '@ericminassian/platform-engine@0.12.1(redis@6.4.0(@opentelemetry/api@1.10.0))':
+  '@ericminassian/platform-engine@0.12.1(redis@6.4.0)':
     dependencies:
       '@aws-sdk/client-appsync': 3.1178.0
       '@aws-sdk/client-cloudfront-keyvaluestore': 3.1178.0
@@ -3699,7 +3695,7 @@ snapshots:
       '@aws-sdk/client-sts': 3.1178.0
       '@aws-sdk/s3-request-presigner': 3.1178.0
       '@aws-sdk/signature-v4a': 3.1138.0
-      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0(@opentelemetry/api@1.10.0))
+      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@ericminassian/platform-core': 0.12.1
       '@jridgewell/trace-mapping': 0.3.31
       '@smithy/core': 3.41.1
@@ -3974,9 +3970,6 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@opentelemetry/api@1.10.0':
-    optional: true
-
   '@oslojs/encoding@1.1.0': {}
 
   '@oxc-project/types@0.160.0': {}
@@ -4126,25 +4119,23 @@ snapshots:
       modern-tar: 0.8.6
       yargs: 18.2.0
 
-  '@redis/bloom@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/bloom@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
-  '@redis/client@6.4.0(@opentelemetry/api@1.10.0)':
-    optionalDependencies:
-      '@opentelemetry/api': 1.10.0
+  '@redis/client@6.4.0': {}
 
-  '@redis/json@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/json@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
-  '@redis/search@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/search@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
-  '@redis/time-series@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))':
+  '@redis/time-series@6.4.0(@redis/client@6.4.0)':
     dependencies:
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
+      '@redis/client': 6.4.0
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
@@ -5208,13 +5199,13 @@ snapshots:
 
   readdirp@5.1.1: {}
 
-  redis@6.4.0(@opentelemetry/api@1.10.0):
+  redis@6.4.0:
     dependencies:
-      '@redis/bloom': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-      '@redis/json': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/search': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
-      '@redis/time-series': 6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.10.0))
+      '@redis/bloom': 6.4.0(@redis/client@6.4.0)
+      '@redis/client': 6.4.0
+      '@redis/json': 6.4.0(@redis/client@6.4.0)
+      '@redis/search': 6.4.0(@redis/client@6.4.0)
+      '@redis/time-series': 6.4.0(@redis/client@6.4.0)
     transitivePeerDependencies:
       - '@node-rs/xxhash'
       - '@opentelemetry/api'
