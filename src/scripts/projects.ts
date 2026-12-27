@@ -279,7 +279,10 @@ function row(
       End: last,
     };
     // Escape puts the reading away and leaves the keyboard where it was.
-    if (e.key === "Escape") return show(null);
+    if (e.key === "Escape") {
+      show(null);
+      return;
+    }
     if (!(e.key in step)) return;
     e.preventDefault();
     show(Math.min(last, Math.max(counting, step[e.key]!)));
