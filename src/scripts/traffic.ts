@@ -948,7 +948,10 @@ export async function initTraffic(): Promise<void> {
       End: days.length - 1,
     };
     // Escape puts the reading away and leaves the keyboard where it was.
-    if (e.key === "Escape") return showDay(null);
+    if (e.key === "Escape") {
+      showDay(null);
+      return;
+    }
     if (!(e.key in step)) return;
     e.preventDefault();
     showDay(Math.min(days.length - 1, Math.max(0, step[e.key]!)));
